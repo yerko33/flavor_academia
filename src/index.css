@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Phudu", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: #0b0b10;
+  --color-surface: #13131c;
+  --color-surface-elevated: #191926;
+  --color-flavor-pink: #ff007f;
+  --color-flavor-purple: #8a2be2;
+  --color-flavor-orange: #ff5e00;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0b0b10;
+    color: #f4f4f5;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-flavor-gradient {
+  background-image: linear-gradient(120deg, #ff007f 0%, #8a2be2 52%, #ff5e00 100%);
+}
+
+.bg-flavor-gradient-hover {
+  background-image: linear-gradient(120deg, #ff1f8f 0%, #9b45ed 52%, #ff701f 100%);
+}
+
+.text-flavor-gradient {
+  background-image: linear-gradient(110deg, #ff007f 0%, #b14eff 50%, #ff5e00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-y-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marquee-y-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-x {
+  animation: marquee-x 28s linear infinite;
+}
+
+.animate-marquee-y-up {
+  animation: marquee-y-up 22s linear infinite;
+}
+
+.animate-marquee-y-down {
+  animation: marquee-y-down 22s linear infinite;
+}
+
+.group-marquee:hover .animate-marquee-x,
+.group-marquee:hover .animate-marquee-y-up,
+.group-marquee:hover .animate-marquee-y-down {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-x,
+  .animate-marquee-y-up,
+  .animate-marquee-y-down {
+    animation: none;
+  }
+}

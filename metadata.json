@@ -1,0 +1,6 @@
+{
+  "name": "Flavor Valdivia",
+  "description": "Academia de baile y compañía de danza de Salsa y Bachata en Valdivia, Chile. Clases desde cero, horarios, sociales y entrenamientos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
